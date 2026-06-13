@@ -1,0 +1,168 @@
+:root {
+	/* warm earthy palette */
+	--cream: #fbf6ee;
+	--cream-deep: #f3e9da;
+	--coffee: #3a2a22;
+	--coffee-soft: #6f574b;
+	--terracotta: #c26b4a;
+	--terracotta-deep: #a9543a;
+	--hibiscus: #b0203c;
+	--hibiscus-deep: #8e1830;
+	--gold: #d9a441;
+	--line: rgba(58, 42, 34, 0.12);
+	--shadow: 0 18px 40px -24px rgba(58, 42, 34, 0.45);
+
+	--font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+	--font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+
+	--maxw: 1120px;
+	--radius: 18px;
+	--radius-lg: 28px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 84px;
+}
+
+body {
+	margin: 0;
+	background: var(--cream);
+	color: var(--coffee);
+	font-family: var(--font-body);
+	font-size: 17px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-weight: 600;
+	line-height: 1.08;
+	margin: 0 0 0.4em;
+	letter-spacing: -0.01em;
+}
+
+h1 {
+	font-size: clamp(2.4rem, 6vw, 4rem);
+}
+h2 {
+	font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+h3 {
+	font-size: 1.25rem;
+}
+
+p {
+	margin: 0 0 1rem;
+}
+
+a {
+	color: inherit;
+}
+
+img {
+	max-width: 100%;
+	display: block;
+}
+
+.container {
+	width: 100%;
+	max-width: var(--maxw);
+	margin-inline: auto;
+	padding-inline: 22px;
+}
+
+.section {
+	padding-block: clamp(56px, 9vw, 110px);
+}
+
+.eyebrow {
+	font-family: var(--font-body);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	font-size: 0.78rem;
+	color: var(--terracotta-deep);
+	margin: 0 0 0.6rem;
+}
+
+/* buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--font-body);
+	font-weight: 800;
+	font-size: 1rem;
+	border: 0;
+	border-radius: 999px;
+	padding: 0.85rem 1.6rem;
+	cursor: pointer;
+	text-decoration: none;
+	transition:
+		transform 0.18s ease,
+		box-shadow 0.18s ease,
+		background 0.18s ease;
+}
+.btn:hover {
+	transform: translateY(-2px);
+}
+.btn-primary {
+	background: var(--hibiscus);
+	color: #fff;
+	box-shadow: 0 12px 26px -12px var(--hibiscus);
+}
+.btn-primary:hover {
+	background: var(--hibiscus-deep);
+}
+.btn-ghost {
+	background: transparent;
+	color: var(--coffee);
+	border: 2px solid var(--coffee);
+}
+.btn-ghost:hover {
+	background: var(--coffee);
+	color: var(--cream);
+}
+
+/* fade-in on scroll */
+.reveal {
+	opacity: 0;
+	transform: translateY(26px);
+	transition:
+		opacity 0.7s ease,
+		transform 0.7s ease;
+}
+.reveal.visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+	.btn:hover {
+		transform: none;
+	}
+}
+
+:focus-visible {
+	outline: 3px solid var(--terracotta);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
